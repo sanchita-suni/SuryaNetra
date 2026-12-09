@@ -30,6 +30,7 @@ AUDIT_DIR = os.path.join(BASE_DIR, "output", "audits")
 UPLOAD_DIR = os.path.join(BASE_DIR, "output", "citizen_uploads")
 REPORT_DIR = os.path.join(BASE_DIR, "output", "reports")
 DEMO_DIR = os.path.join(BASE_DIR, "demo", "samples")
+LIVE_FETCH_LIMIT = 10   # per browser session: a public demo must not drain the owner's Maps quota
 for d in (RECORDS_DIR, IMG_DIR, AUDIT_DIR, UPLOAD_DIR, REPORT_DIR):
     os.makedirs(d, exist_ok=True)
 
@@ -119,7 +120,7 @@ def show_result(rec, raw_bgr=None, overlay_bgr=None, key=""):
             m1.metric("Best detection", f"{rec.get('max_conf_anywhere', 0):.2f}",
                       help="Highest box confidence anywhere in the image (none of it is inside the buffer)")
         demo = "Roboflow" in rec["image_metadata"]["source"]
-        m2.metric("Panel area", "n/a (demo)" if demo else f"{rec['pv_area_sqm_est']:.0f} m²",
+        m2.metric("Panel area", "n/a" if demo else f"{rec['pv_area_sqm_est']:.0f} m²",
                   help="Demo images are not georeferenced, so no real-world area can be computed." if demo else
                   "Union of the evidence boxes touching the buffer, converted with the latitude-aware scale.")
         m3.metric("Buffer", f"{rec['buffer_radius_sqft']} ft²" if rec["buffer_radius_sqft"] else "none")
@@ -225,10 +226,16 @@ if page.startswith("🔍"):
                  or (src == sources[2] and not has_key)) or auto:
         with st.spinner("Analysing…"):
             if src == sources[2]:
-                path = fetch_pipeline.fetch_satellite_image(lat, lon, sid, IMG_DIR)
+                used = st.session_state.get("live_fetches", 0)
+                if used >= LIVE_FETCH_LIMIT:
+                    st.error(f"This session has used its {LIVE_FETCH_LIMIT} live lookups. Reload the page later, "
+                             "or run the app locally with your own key.")
+                    st.stop()
+                st.session_state["live_fetches"] = used + 1
+                path, err = fetch_pipeline.fetch_satellite_image(lat, lon, sid, IMG_DIR)
                 img = cv2.imread(path) if path else None
                 if img is None:
-                    st.error("Could not fetch imagery. Check the API key and that the Maps Static API is enabled.")
+                    st.error("Could not fetch imagery. " + (err or "The downloaded file could not be read."))
                     st.stop()
             rec, overlay = detect.analyse(img, lat, lon, sid, get_model(), mpp=mpp, source=source_name)
         st.session_state["last"] = (rec, img, overlay)

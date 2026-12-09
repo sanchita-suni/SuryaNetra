@@ -2,7 +2,7 @@
 
 **Author:** Sanchita Sunil · EcoInnovators Ideathon 2026 · [MIT License](LICENSE)
 
-**Live demo:** _coming soon (Streamlit Community Cloud link goes here)_ · runs without an API key
+**Live demo:** **[suryanetra.streamlit.app](https://suryanetra.streamlit.app/)** · demo mode needs no API key · try a case directly: [verified](https://suryanetra.streamlit.app/?demo=demo_verified_1) · [needs appeal](https://suryanetra.streamlit.app/?demo=demo_appeal_1)
 **Video walkthrough:** [Google Drive](https://drive.google.com/file/d/1WTkHUNNKU_nXKkVvq3th43Rs0rbY_zj8/view?usp=sharing)
 
 | VERIFIED: panels inside the buffer | NEEDS APPEAL: panels 14 m from the pin |
@@ -155,6 +155,15 @@ The app starts in **demo mode**. To verify live coordinates, add a Google Maps S
 export GOOGLE_MAPS_API_KEY="..."                         # Windows: set GOOGLE_MAPS_API_KEY=...
 # or: cp .streamlit/secrets.toml.example .streamlit/secrets.toml and edit it (git-ignored)
 ```
+
+Key setup in Google Cloud Console:
+- Enable the **Maps Static API** and billing on the project.
+- Under *API restrictions*, allow only the Maps Static API.
+- Leave *Application restrictions* on **None**. HTTP-referrer restrictions block server-side calls.
+
+On a public deployment, also set a daily request quota for the Maps Static API. The app limits live lookups to
+10 per browser session, but a reload resets that limit, so the quota is what actually protects your billing. If
+a lookup fails, the app shows Google's own error message with a suggested fix.
 
 **Batch run (challenge format):** an xlsx with `sample_id, latitude, longitude`. Writes JSON to `Prediction_files/` and overlays to `output/audits/`.
 
