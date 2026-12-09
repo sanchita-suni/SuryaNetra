@@ -1,11 +1,14 @@
-streamlit
-pandas
-numpy<2
-ultralytics
-opencv-python-headless
-reportlab
-Pillow
-requests
-pydeck
-plotly
-streamlit-image-comparison
+# Pinned to the versions the app was tested with (Python 3.11).
+# CPU-only PyTorch wheels keep the install small enough for Streamlit Community Cloud.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.1.2+cpu
+torchvision==0.16.2+cpu
+ultralytics==8.3.194
+streamlit==1.51.0
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+pandas==2.3.3
+openpyxl==3.1.5
+Pillow==12.3.0
+requests==2.32.5
+reportlab==4.4.5

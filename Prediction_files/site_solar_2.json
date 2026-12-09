@@ -2,18 +2,103 @@
     "sample_id": "site_solar_2",
     "lat": 28.6295,
     "lon": 77.2137,
-    "has_solar": true,
-    "confidence": 0.64,
-    "pv_area_sqm_est": 1109.02,
-    "buffer_radius_sqft": 2400,
+    "has_solar": false,
+    "confidence": 0.0,
+    "pv_area_sqm_est": 0.0,
+    "buffer_radius_sqft": 0,
     "qc_status": "VERIFIABLE",
     "qc_notes": [
-        "Solar Confirmed (Zone: 2400)"
+        "Panels detected 12.7 m from the pin, outside the 2400 sq ft buffer (r = 8.42 m). Possible geocoding drift: route to review."
     ],
-    "bbox_or_mask": "[[253.45411682128906, 143.7777862548828, 365.323486328125, 223.3053436279297], [400.8895568847656, 34.69709014892578, 481.2196960449219, 103.09870147705078], [309.21197509765625, 78.72380065917969, 446.60357666015625, 173.71133422851562], [394.6480712890625, 26.056808471679688, 488.1163330078125, 113.26091003417969], [246.47344970703125, 128.05157470703125, 369.23175048828125, 236.1302490234375], [171.26089477539062, 158.91824340820312, 313.12237548828125, 269.7717590332031]]",
+    "verdict": "NEEDS APPEAL",
+    "bbox_or_mask": "[]",
+    "detections": [
+        {
+            "box": [
+                253.5,
+                143.8,
+                365.3,
+                223.3
+            ],
+            "conf": 0.636,
+            "area_sqm": 152.77,
+            "dist_m": 12.67,
+            "verified": true
+        },
+        {
+            "box": [
+                400.9,
+                34.7,
+                481.2,
+                103.1
+            ],
+            "conf": 0.54,
+            "area_sqm": 94.35,
+            "dist_m": 30.33,
+            "verified": true
+        },
+        {
+            "box": [
+                309.2,
+                78.7,
+                446.6,
+                173.7
+            ],
+            "conf": 0.524,
+            "area_sqm": 224.09,
+            "dist_m": 19.17,
+            "verified": true
+        },
+        {
+            "box": [
+                394.6,
+                26.1,
+                488.1,
+                113.3
+            ],
+            "conf": 0.149,
+            "area_sqm": 139.96,
+            "dist_m": 28.8,
+            "verified": false
+        },
+        {
+            "box": [
+                246.5,
+                128.1,
+                369.2,
+                236.1
+            ],
+            "conf": 0.137,
+            "area_sqm": 227.82,
+            "dist_m": 10.99,
+            "verified": false
+        },
+        {
+            "box": [
+                171.3,
+                158.9,
+                313.1,
+                269.8
+            ],
+            "conf": 0.117,
+            "area_sqm": 270.03,
+            "dist_m": 6.64,
+            "verified": false
+        }
+    ],
+    "max_conf_anywhere": 0.64,
+    "meters_per_pixel": 0.131,
     "image_metadata": {
         "source": "Google Static Maps",
-        "capture_date": "2025-12-14"
+        "capture_date": "2026-12-09",
+        "width": 640,
+        "height": 640
     },
-    "integrity_hash": "06af5d67fe5672e52a8c97b2edba79bd305254377e529fb7f1911a0dab5c71d0"
+    "model": {
+        "file": "best.pt",
+        "sha256_16": "e8f25d5cc1c75ac4",
+        "detect_conf": 0.1,
+        "verify_conf": 0.35
+    },
+    "integrity_hash": "d9dd3899bedcc10c134a67c2dd3d364c7d7422e0309f3af71c0a24e6069081bd"
 }
