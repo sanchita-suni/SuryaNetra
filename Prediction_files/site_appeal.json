@@ -4,16 +4,28 @@
     "lon": 77.5946,
     "has_solar": false,
     "confidence": 0.0,
-    "pv_area_sqm_est": 0,
+    "pv_area_sqm_est": 0.0,
     "buffer_radius_sqft": 0,
     "qc_status": "VERIFIABLE",
     "qc_notes": [
-        "Clear View: Empty Roof"
+        "Clear view: no panels within the buffer or the review radius"
     ],
+    "verdict": "NOT VERIFIED",
     "bbox_or_mask": "[]",
+    "detections": [],
+    "max_conf_anywhere": 0.0,
+    "meters_per_pixel": 0.1455,
     "image_metadata": {
         "source": "Google Static Maps",
-        "capture_date": "2025-12-14"
+        "capture_date": "2026-12-09",
+        "width": 640,
+        "height": 640
     },
-    "integrity_hash": "418071438d4210a1a3fb54fc7da7c0f4b52483ad782c00475beff93ef51c5676"
+    "model": {
+        "file": "best.pt",
+        "sha256_16": "e8f25d5cc1c75ac4",
+        "detect_conf": 0.1,
+        "verify_conf": 0.35
+    },
+    "integrity_hash": "eb65d58a46d0c1e9a93108258184e008351596b9448814cca99b9cf18d957625"
 }

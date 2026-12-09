@@ -25,12 +25,9 @@ def generate_pdf(data, output_path):
     y -= 25
     c.setFont("Helvetica", 12)
     
-    if data.get('has_solar'):
-        status = "PASSED (Solar Detected)"
-        color = colors.green
-    else:
-        status = "FAILED / REVIEW NEEDED"
-        color = colors.red
+    verdict = data.get('verdict') or ("VERIFIED" if data.get('has_solar') else "NOT VERIFIED")
+    status = f"{verdict} (QC: {data.get('qc_status', '-')})"
+    color = {"VERIFIED": colors.green, "NEEDS APPEAL": colors.orange}.get(verdict, colors.red)
         
     c.setFillColor(color)
     c.drawString(70, y, f"STATUS: {status}")

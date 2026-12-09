@@ -3,17 +3,42 @@
     "lat": 12.9345,
     "lon": 77.605,
     "has_solar": false,
-    "confidence": 0.16,
-    "pv_area_sqm_est": 19.67,
+    "confidence": 0.0,
+    "pv_area_sqm_est": 0.0,
     "buffer_radius_sqft": 0,
     "qc_status": "NOT_VERIFIABLE",
     "qc_notes": [
-        "Severe Shadow (Level: 34.3)"
+        "Severe shadow / dark imagery at the pin (level 34.3 < 50)"
     ],
-    "bbox_or_mask": "[[401.01055908203125, 505.22857666015625, 433.21331787109375, 534.0736694335938]]",
+    "verdict": "NEEDS APPEAL",
+    "bbox_or_mask": "[]",
+    "detections": [
+        {
+            "box": [
+                401.0,
+                505.2,
+                433.2,
+                534.1
+            ],
+            "conf": 0.162,
+            "area_sqm": 19.67,
+            "dist_m": 29.42,
+            "verified": false
+        }
+    ],
+    "max_conf_anywhere": 0.16,
+    "meters_per_pixel": 0.1455,
     "image_metadata": {
         "source": "Google Static Maps",
-        "capture_date": "2025-12-14"
+        "capture_date": "2026-12-09",
+        "width": 640,
+        "height": 640
     },
-    "integrity_hash": "673d95a071376244a53cd20bf4685afc4b417132f4a122a8ebc5c252559bf7f8"
+    "model": {
+        "file": "best.pt",
+        "sha256_16": "e8f25d5cc1c75ac4",
+        "detect_conf": 0.1,
+        "verify_conf": 0.35
+    },
+    "integrity_hash": "3d72997bcdb51b9c45f70ee6f368f35124bb30e298cea918659d835e36df60ee"
 }

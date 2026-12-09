@@ -3,17 +3,54 @@
     "lat": 28.545,
     "lon": 77.1926,
     "has_solar": false,
-    "confidence": 0.7,
-    "pv_area_sqm_est": 278.2,
+    "confidence": 0.0,
+    "pv_area_sqm_est": 0.0,
     "buffer_radius_sqft": 0,
     "qc_status": "VERIFIABLE",
     "qc_notes": [
-        "Solar Detected OUTSIDE 2400 sqft Limit"
+        "Panels detected 12.1 m from the pin, outside the 2400 sq ft buffer (r = 8.42 m). Possible geocoding drift: route to review."
     ],
-    "bbox_or_mask": "[[406.9747314453125, 402.8361511230469, 529.0355834960938, 460.1753234863281], [398.69451904296875, 368.7818603515625, 523.8628540039062, 442.098388671875]]",
+    "verdict": "NEEDS APPEAL",
+    "bbox_or_mask": "[]",
+    "detections": [
+        {
+            "box": [
+                407.0,
+                402.8,
+                529.0,
+                460.2
+            ],
+            "conf": 0.701,
+            "area_sqm": 120.37,
+            "dist_m": 15.75,
+            "verified": true
+        },
+        {
+            "box": [
+                398.7,
+                368.8,
+                523.9,
+                442.1
+            ],
+            "conf": 0.683,
+            "area_sqm": 157.83,
+            "dist_m": 12.14,
+            "verified": true
+        }
+    ],
+    "max_conf_anywhere": 0.7,
+    "meters_per_pixel": 0.1311,
     "image_metadata": {
         "source": "Google Static Maps",
-        "capture_date": "2025-12-14"
+        "capture_date": "2026-12-09",
+        "width": 640,
+        "height": 640
     },
-    "integrity_hash": "0ba14110f4f6f7f971e6f7c4b72b1c0aa7919e9a665eb095f9e6b299e0893160"
+    "model": {
+        "file": "best.pt",
+        "sha256_16": "e8f25d5cc1c75ac4",
+        "detect_conf": 0.1,
+        "verify_conf": 0.35
+    },
+    "integrity_hash": "4ecae977045d925ac3333dfb0d30b048411a96f858c3a1cb5fe23539e2fe087a"
 }

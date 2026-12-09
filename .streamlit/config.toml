@@ -1,0 +1,9 @@
+[server]
+fileWatcherType = "none"
+maxUploadSize = 20
+
+[runner]
+magicEnabled = false
+
+[theme]
+primaryColor = "#e8890c"
